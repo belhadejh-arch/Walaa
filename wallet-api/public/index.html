@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="data:,">
+    <title>Smart Loyalty Wallet API</title>
+    <style>
+      :root { color-scheme: light dark; font: 16px/1.55 system-ui, sans-serif; }
+      body { margin: 0; background: #f4f7f6; color: #17342e; }
+      main { max-width: 680px; margin: 12vh auto; padding: 32px; background: white; border-radius: 20px; box-shadow: 0 12px 40px #17342e14; }
+      h1 { margin-top: 0; }
+      code { background: #edf3f1; padding: 3px 6px; border-radius: 5px; }
+      a { color: #087a65; }
+      #status { font-weight: 700; }
+      @media (prefers-color-scheme: dark) {
+        body { background: #101a18; color: #e8f2ef; }
+        main { background: #192522; box-shadow: none; }
+        code { background: #273833; }
+        a { color: #6dd5ba; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Smart Loyalty Wallet API</h1>
+      <p>This deployment serves the Wallet API. The native Android app is built separately and is not hosted as a website by Netlify.</p>
+      <p>API health: <span id="status">checking…</span></p>
+      <p>Health endpoint: <a href="/health"><code>/health</code></a></p>
+    </main>
+    <script>
+      fetch("/health")
+        .then((response) => {
+          if (!response.ok) throw new Error("API unavailable");
+          return response.json();
+        })
+        .then((data) => {
+          document.querySelector("#status").textContent = data.ok ? "available" : "unavailable";
+        })
+        .catch(() => {
+          document.querySelector("#status").textContent = "unavailable";
+        });
+    </script>
+  </body>
+</html>

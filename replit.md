@@ -13,6 +13,38 @@ npm test
 
 The server uses the Replit PostgreSQL database through `DATABASE_URL`. The schema is in `wallet-api/migrations/001-wallet.sql`; it is not applied automatically at server startup. Replit Publish carries development database schema changes to production.
 
+## Netlify API hosting
+
+The repository currently contains a native Android client and a Wallet API, but no browser-based customer or merchant frontend. Netlify can host the API through a Function and the small API status page; it does not turn the Android app into a website. The Netlify Function is request-based and is not a persistent worker for future scheduled campaigns.
+
+The root `netlify.toml` uses `wallet-api` as the build base. From the repository root:
+
+```sh
+npm --prefix wallet-api ci
+npm --prefix wallet-api test
+npm --prefix wallet-api run build
+npx --yes netlify-cli dev --offline
+npx --yes netlify-cli build --offline
+```
+
+After adding the required Netlify environment variables and connecting or creating the site:
+
+```sh
+npx --yes netlify-cli login
+npx --yes netlify-cli init
+npx --yes netlify-cli deploy --prod
+```
+
+Run the API directly for local development with:
+
+```sh
+npm --prefix wallet-api start
+```
+
+The API requires `DATABASE_URL` and an applied schema. In Netlify, configure server-only environment variables under the site settings: `DATABASE_URL`, `PUBLIC_BASE_URL`, `CORS_ALLOWED_ORIGIN`, `SUPER_ADMIN_EMAILS`, `FIREBASE_SERVICE_ACCOUNT_JSON`, `GOOGLE_WALLET_ISSUER_ID`, `GOOGLE_WALLET_SERVICE_ACCOUNT_JSON`, `APPLE_PASS_TYPE_ID`, `APPLE_TEAM_ID`, `APPLE_SIGNER_CERT_PEM`, `APPLE_SIGNER_KEY_PEM`, `APPLE_SIGNER_KEY_PASSPHRASE`, `APPLE_WWDR_CERT_PEM`, `APPLE_APNS_KEY_P8`, `APPLE_APNS_KEY_ID`, and `APPLE_APNS_ENVIRONMENT`. Set `PG_POOL_MAX=1` as a starting point for the serverless database pool and tune it to the database provider's connection limits. Never put server credentials in the Android app, static files, or source control.
+
+The configured app requires a PostgreSQL database reachable from Netlify; the existing Replit database should not be assumed to be the production database. Netlify deployment itself has not been performed or verified in this workspace. Set a real Netlify site URL in `PUBLIC_BASE_URL`, allow only the actual frontend origin in `CORS_ALLOWED_ORIGIN`, and verify Wallet links, webhooks, and database connectivity after deployment.
+
 ## Firebase account setup
 
 1. Enable Email/Password sign-in and email verification in the Firebase project.

@@ -11,7 +11,7 @@ if (!config.databaseUrl) {
 export const pool = new Pool({
   connectionString: config.databaseUrl,
   ssl: process.env.PGSSLMODE === "disable" ? false : undefined,
-  max: 10,
+  max: Math.max(1, Number.parseInt(process.env.PG_POOL_MAX || "10", 10) || 10),
   idleTimeoutMillis: 30_000,
   connectionTimeoutMillis: 10_000,
 });

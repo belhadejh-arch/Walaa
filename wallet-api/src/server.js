@@ -15,6 +15,7 @@ import {
 } from "./apple-wallet.js";
 import { createSaveLink, ensureGoogleClass, updateGoogleObject } from "./google-wallet.js";
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
+import { resolve } from "node:path";
 
 const config = getConfig();
 if (config.firebaseServiceAccount && getApps().length === 0) {
@@ -22,6 +23,7 @@ if (config.firebaseServiceAccount && getApps().length === 0) {
 }
 
 const app = express();
+export { app };
 app.disable("x-powered-by");
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
 app.use(cors({
@@ -738,18 +740,24 @@ app.use((error, _req, res, _next) => {
   return sendError(res, error);
 });
 
-const server = app.listen(config.port, "0.0.0.0", () => {
-  console.log(`Smart Loyalty Wallet API listening on port ${config.port}`);
-});
+const isDirectRun = process.argv[1] &&
+  resolve(process.argv[1]) === resolve("src/server.js");
 
-async function shutdown() {
-  server.close(async () => {
-    await pool.end();
-    process.exit(0);
+if (isDirectRun) {
+  const server = app.listen(config.port, "0.0.0.0", () => {
+    console.log(`Smart Loyalty Wallet API listening on port ${config.port}`);
   });
+
+  async function shutdown() {
+    server.close(async () => {
+      await pool.end();
+      process.exit(0);
+    });
+  }
+
+  process.on("SIGTERM", shutdown);
+  process.on("SIGINT", shutdown);
 }
-process.on("SIGTERM", shutdown);
-process.on("SIGINT", shutdown);
 
 function escapeHtml(value) {
   return String(value || "")
