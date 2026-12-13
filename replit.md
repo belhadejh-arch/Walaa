@@ -45,6 +45,8 @@ The API requires `DATABASE_URL` and an applied schema. In Netlify, configure ser
 
 The configured app requires a PostgreSQL database reachable from Netlify; the existing Replit database should not be assumed to be the production database. Netlify deployment itself has not been performed or verified in this workspace. Set a real Netlify site URL in `PUBLIC_BASE_URL`, allow only the actual frontend origin in `CORS_ALLOWED_ORIGIN`, and verify Wallet links, webhooks, and database connectivity after deployment.
 
+Replit's npm package firewall is private to Replit. Keep `wallet-api/package-lock.json` resolved against the public npm registry for external builds; if dependency changes rewrite lockfile URLs, regenerate them with `npm install --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org --replace-registry-host=always`.
+
 ## Firebase account setup
 
 1. Enable Email/Password sign-in and email verification in the Firebase project.
