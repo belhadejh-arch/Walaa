@@ -1,0 +1,6 @@
+{
+  "name": "Smart Loyalty",
+  "description": "منصة الولاء الذكي والتسويق الرقمي متعددة التجار",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
