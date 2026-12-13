@@ -111,12 +111,7 @@ class LoyaltyViewModel : ViewModel() {
     )
     val employees: StateFlow<List<Employee>> = _employees.asStateFlow()
 
-    private val _customerCards = MutableStateFlow(
-        listOf(
-            CustomerLoyaltyCard("c1", "سارة خالد", "m1", "قهوة الأصالة", CardType.STAMP, 45, 7, 10, 14, "مشروب مجاني الحجم الكبير", "QR-SECURE-9831-XYZ"),
-            CustomerLoyaltyCard("c2", "فيصل عبد الله", "m1", "قهوة الأصالة", CardType.POINTS, 120, 4, 200, 8, "خصم 20% للفاتورة القادمة", "QR-SECURE-4412-ABC")
-        )
-    )
+    private val _customerCards = MutableStateFlow(emptyList<CustomerLoyaltyCard>())
     val customerCards: StateFlow<List<CustomerLoyaltyCard>> = _customerCards.asStateFlow()
 
     private val _transactions = MutableStateFlow(

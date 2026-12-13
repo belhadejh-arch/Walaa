@@ -55,7 +55,7 @@ fun SuperAdminScreen(
                         color = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = "إدارة التجار والاشتراكات وسجلات النظام",
+                        text = "عرض توضيحي محلي؛ بياناته لا ترتبط ببطاقات Wallet الحقيقية",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
